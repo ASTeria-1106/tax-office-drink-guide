@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Tax Office 饮品选择指南</title>
+<meta name="description" content="为不熟悉酒单或完全不喝酒的人准备的 The Tax Office 饮品选择指南。">
+<style>
+:root {
+  --bg:#f5f3ee; --card:#ffffff; --ink:#20231f; --muted:#696e68;
+  --line:#dedfd9; --accent:#315d4e; --soft:#e7efe9; --warn:#fff4dc;
+  --danger:#8e3f38; --shadow:0 10px 30px rgba(27,37,31,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.55}
+.wrap{max-width:1080px;margin:auto;padding:22px 16px 54px}
+.hero{background:linear-gradient(135deg,#244b3f,#456e60);color:white;border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+.hero h1{margin:0 0 8px;font-size:clamp(28px,5vw,46px);line-height:1.12}
+.hero p{margin:0;max-width:780px;color:#eef6f1}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.badge{display:inline-flex;border-radius:999px;padding:6px 10px;font-size:13px;background:rgba(255,255,255,.14)}
+.grid{display:grid;gap:14px}
+.metrics{grid-template-columns:repeat(4,1fr);margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.metric strong{font-size:25px;display:block;color:var(--accent)}
+.metric span{font-size:13px;color:var(--muted)}
+h2{font-size:22px;margin:0 0 14px}
+.controls{grid-template-columns:repeat(4,1fr)}
+label{font-size:13px;font-weight:650;color:var(--muted)}
+select,input{width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);font:inherit}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{border:1px solid var(--line);background:white;color:var(--ink);border-radius:999px;padding:9px 13px;cursor:pointer;font:inherit}
+button:hover,button.active{background:var(--accent);color:white;border-color:var(--accent)}
+.resultbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 0 10px}
+.note{background:var(--soft);border-radius:14px;padding:12px 14px;color:#294b40}
+.cards{grid-template-columns:repeat(2,1fr)}
+.drink{position:relative}
+.drink h3{margin:0 0 4px;font-size:18px;padding-right:86px}
+.category{color:var(--muted);font-size:13px}
+.status{position:absolute;right:14px;top:14px;font-size:12px;border-radius:999px;padding:5px 8px;background:var(--soft);color:var(--accent)}
+.status.alc{background:#f7e8e6;color:var(--danger)}
+.flavour{margin:12px 0}
+.kcal{font-weight:750;color:var(--accent)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{background:#f2f3ef;border-radius:999px;padding:4px 8px;font-size:12px}
+.small{font-size:13px;color:var(--muted)}
+.warning{background:var(--warn);border:1px solid #ecd79e;border-radius:16px;padding:14px;margin-top:16px}
+.quiz{grid-template-columns:1fr 1fr}
+.reco{background:var(--soft);border-radius:16px;padding:16px;min-height:150px}
+.english{font-family:Georgia,serif;font-size:17px;border-left:3px solid var(--accent);padding-left:12px}
+footer{font-size:12px;color:var(--muted);margin-top:20px}
+.hide{display:none!important}
+@media(max-width:760px){
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .controls,.quiz,.cards{grid-template-columns:1fr}
+  .hero{padding:22px}
+}
+@media print{
+ body{background:white} .hero{box-shadow:none} .controls,.quick,#quizSection{display:none} .card{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>The Tax Office<br>饮品选择指南</h1>
+    <p>给完全不喝酒、第一次看酒单，或想控制甜度与热量的朋友。筛选风味、酒精条件和饮品类别，快速找到更适合自己的选择。</p>
+    <div class="badges">
+      <span class="badge">风味解释</span><span class="badge">热量估算</span>
+      <span class="badge">零酒精筛选</span><span class="badge">Mocktail 推荐</span>
+    </div>
+  </header>
+
+  <section class="grid metrics">
+    <div class="card metric"><strong>8</strong><span>大类饮品</span></div>
+    <div class="card metric"><strong>0 kcal</strong><span>最低热量选择</span></div>
+    <div class="card metric"><strong>0.0%</strong><span>可严格零酒精</span></div>
+    <div class="card metric"><strong>Soda + lime</strong><span>最稳妥点法</span></div>
+  </section>
+
+  <section class="card">
+    <h2>筛选酒单</h2>
+    <div class="grid controls">
+      <label>搜索名称或风味
+        <input id="search" placeholder="例如：清爽、咖啡、East Side">
+      </label>
+      <label>饮品类别
+        <select id="category"><option value="">全部类别</option></select>
+      </label>
+      <label>酒精条件
+        <select id="alcohol">
+          <option value="">全部</option><option value="零酒精">只看零酒精</option><option value="含酒精">只看含酒精</option>
+        </select>
+      </label>
+      <label>风味偏好
+        <select id="tag"><option value="">全部风味</option></select>
+      </label>
+    </div>
+    <div class="quick">
+      <button data-quick="zero">完全不喝酒</button>
+      <button data-quick="light">低热量</button>
+      <button data-quick="refreshing">清爽不甜</button>
+      <button data-quick="fruity">水果风味</button>
+      <button data-quick="mocktail">只看 Mocktail</button>
+      <button data-quick="reset">清除筛选</button>
+    </div>
+    <div class="warning">
+      <strong>容易误会的名字：</strong>James Squire Ginger Beer、Peach & Mango Seltzer 和 Better Beer Zero Carb Lager 都含酒精；“zero carb”不是“zero alcohol”。
+    </div>
+  </section>
+
+  <section id="quizSection" class="card" style="margin-top:16px">
+    <h2>30 秒帮我选一杯</h2>
+    <div class="grid quiz">
+      <div>
+        <label>你是否完全不喝酒？
+          <select id="qAlcohol"><option value="zero">是，只接受严格零酒精</option><option value="either">含酒精也可以</option></select>
+        </label>
+        <label>你喜欢什么感觉？
+          <select id="qTaste"><option value="refreshing">清爽、不太甜</option><option value="fruity">水果、酸甜</option><option value="rich">咖啡或浓郁风味</option><option value="simple">简单、安全</option></select>
+        </label>
+        <label>是否在意热量？
+          <select id="qCal"><option value="low">希望尽量低</option><option value="normal">普通即可</option></select>
+        </label>
+        <button id="recommend" style="margin-top:14px;background:var(--accent);color:white;border-color:var(--accent)">生成推荐</button>
+      </div>
+      <div class="reco" id="recommendation">
+        选择左侧偏好后，这里会给出一杯最合适的饮品和点单英文。
+      </div>
+    </div>
+  </section>
+
+  <div class="resultbar">
+    <h2 style="margin:0">饮品列表</h2>
+    <span id="count" class="small"></span>
+  </div>
+  <div id="list" class="grid cards"></div>
+
+  <section class="card" style="margin-top:16px">
+    <h2>完全不喝酒时，直接这样点</h2>
+    <p class="english">Could I have a completely alcohol-free mocktail, please? Something citrusy and refreshing, not too sweet, and no bitters.</p>
+    <p class="small">若必须严格 0.0%，最好明确说 <b>no bitters</b>，并确认不使用可能含微量酒精的 non-alcoholic spirit。</p>
+  </section>
+
+  <footer>
+    本指南基于 The Tax Office 酒单内容制作。热量是按常见澳洲酒吧杯量和典型配方估算，并非店家公布的营养数据；实际结果会受倒酒量、糖浆、果汁、杯型及现场配方影响。酒单与供应也可能更新，请以现场为准。
+  </footer>
+</div>
+
+<script>
+const drinks = [{"name": "Amalfi", "cat": "Signature Cocktail", "flavour": "西瓜、柑橘、淡淡花香；清爽微甜", "tags": ["清爽", "水果", "偏甜"], "cal": "170–240 kcal", "alcohol": "含酒精", "note": "适合喜欢水果与轻盈口感的人"}, {"name": "Mazuma Spritz", "cat": "Signature Cocktail", "flavour": "百香果、香草、气泡；甜润易饮", "tags": ["水果", "偏甜", "气泡"], "cal": "190–280 kcal", "alcohol": "含酒精", "note": "甜度较明显，像成人版水果汽水"}, {"name": "Fetti Feria", "cat": "Signature Cocktail", "flavour": "葡萄柚、烟熏 mezcal、微辣与盐味", "tags": ["烟熏", "微辣", "柑橘"], "cal": "170–250 kcal", "alcohol": "含酒精", "note": "风味复杂，不太适合第一次喝酒的人"}, {"name": "Tax Office Bellini", "cat": "Signature Cocktail", "flavour": "桃子、柑橘、起泡酒；柔和果香", "tags": ["水果", "气泡", "偏甜"], "cal": "160–230 kcal", "alcohol": "含酒精", "note": "容易入口，但仍然含酒精"}, {"name": "Shekels", "cat": "Signature Cocktail", "flavour": "Gin、芒果、雪莉与 tonic；草本果香", "tags": ["水果", "草本", "苦甜"], "cal": "160–240 kcal", "alcohol": "含酒精", "note": "tonic 会带一点明显苦味"}, {"name": "Seville", "cat": "Signature Cocktail", "flavour": "百香果、柑橘、香草；酸甜带微苦", "tags": ["水果", "酸甜", "苦甜"], "cal": "180–260 kcal", "alcohol": "含酒精", "note": "香气浓、颜值高"}, {"name": "C.R.E.A.M", "cat": "Signature Cocktail", "flavour": "香蕉、椰子、菠萝；浓郁酸甜微辣", "tags": ["热带", "浓郁", "偏甜"], "cal": "230–340 kcal", "alcohol": "含酒精", "note": "接近甜品型鸡尾酒，热量较高"}, {"name": "Stacks on Stacks", "cat": "Signature Cocktail", "flavour": "威士忌、amaro、樱桃酒；浓烈偏苦", "tags": ["浓烈", "苦味", "木质"], "cal": "180–260 kcal", "alcohol": "含酒精", "note": "酒感很强，不建议新手"}, {"name": "Tommy’s Margarita", "cat": "Classic Cocktail", "flavour": "龙舌兰、青柠、agave；酸甜鲜明", "tags": ["柑橘", "酸甜", "清爽"], "cal": "170–230 kcal", "alcohol": "含酒精", "note": "经典酸甜型，但龙舌兰感较明显"}, {"name": "Espresso Martini", "cat": "Classic Cocktail", "flavour": "浓缩咖啡、伏特加、咖啡酒；浓郁微甜", "tags": ["咖啡", "浓郁", "偏甜"], "cal": "180–260 kcal", "alcohol": "含酒精", "note": "同时含酒精与咖啡因"}, {"name": "Queen’s Park Swizzle", "cat": "Classic Cocktail", "flavour": "Rum、薄荷、柑橘和糖；类似浓郁版 Mojito", "tags": ["薄荷", "柑橘", "偏甜"], "cal": "190–280 kcal", "alcohol": "含酒精", "note": "清凉但糖量可能不低"}, {"name": "East Side", "cat": "Classic Cocktail", "flavour": "Gin、黄瓜、薄荷、柑橘；清爽草本", "tags": ["清爽", "草本", "柑橘"], "cal": "150–220 kcal", "alcohol": "含酒精", "note": "最适合改成低糖 mocktail"}, {"name": "Paper Plane", "cat": "Classic Cocktail", "flavour": "Bourbon、Aperol、amaro、柑橘；酸苦平衡", "tags": ["苦味", "柑橘", "浓烈"], "cal": "170–230 kcal", "alcohol": "含酒精", "note": "酒味和苦味都明显"}, {"name": "Penicillin", "cat": "Classic Cocktail", "flavour": "Scotch、蜂蜜、姜和柠檬；烟熏温暖", "tags": ["姜味", "烟熏", "酸甜"], "cal": "190–280 kcal", "alcohol": "含酒精", "note": "风味像姜蜜柠檬加烟熏威士忌"}, {"name": "Lager（GPO / Byron Bay / Moretti / Heineken）", "cat": "Beer / Seltzer", "flavour": "麦芽、清脆、微苦；整体较清淡", "tags": ["啤酒", "清爽", "微苦"], "cal": "130–220 kcal", "alcohol": "含酒精", "note": "看似轻盈，但仍是酒精饮品"}, {"name": "Pale Ale / XPA", "cat": "Beer / Seltzer", "flavour": "柑橘、热带水果、啤酒花；比 lager 更香", "tags": ["啤酒", "水果", "苦味"], "cal": "130–230 kcal", "alcohol": "含酒精", "note": "果香更明显，苦度通常也更高"}, {"name": "Sea Legs IPA", "cat": "Beer / Seltzer", "flavour": "啤酒花强、柑橘香、苦味明显", "tags": ["啤酒", "高苦度", "柑橘"], "cal": "180–280 kcal", "alcohol": "含酒精", "note": "不适合怕苦的人"}, {"name": "James Squire Ginger Beer", "cat": "Beer / Seltzer", "flavour": "甜、辛辣、明显姜味", "tags": ["姜味", "偏甜", "气泡"], "cal": "170–250 kcal", "alcohol": "含酒精", "note": "⚠️ 不是普通无酒精 ginger ale"}, {"name": "Peach & Mango Seltzer", "cat": "Beer / Seltzer", "flavour": "桃子、芒果、轻气泡；风味较淡", "tags": ["水果", "气泡", "清爽"], "cal": "90–140 kcal", "alcohol": "含酒精", "note": "⚠️ 是 hard seltzer，不是普通气泡水"}, {"name": "Better Beer Zero Carb Lager", "cat": "Beer / Seltzer", "flavour": "清淡爽口", "tags": ["啤酒", "清爽", "低碳水"], "cal": "80–110 kcal", "alcohol": "含酒精", "note": "⚠️ Zero carb 不等于 zero alcohol"}, {"name": "Prosecco", "cat": "Sparkling / Champagne", "flavour": "苹果、梨、花香；轻盈气泡", "tags": ["气泡", "水果", "偏干"], "cal": "90–120 kcal / 杯", "alcohol": "含酒精", "note": "一般比香槟更轻松果香"}, {"name": "Chandon NV / Rosé", "cat": "Sparkling / Champagne", "flavour": "柑橘、苹果或红莓；清爽偏干", "tags": ["气泡", "偏干", "水果"], "cal": "90–130 kcal / 杯", "alcohol": "含酒精", "note": "适合庆祝场合，但并非无酒精"}, {"name": "Chandon Garden Spritz", "cat": "Sparkling / Champagne", "flavour": "橙皮、草本、苦甜气泡", "tags": ["气泡", "苦甜", "柑橘"], "cal": "120–180 kcal / 杯", "alcohol": "含酒精", "note": "比普通 sparkling 更甜、更有调味感"}, {"name": "Champagne（Moët / Veuve / Dom Pérignon / Ruinart）", "cat": "Sparkling / Champagne", "flavour": "苹果、柑橘、面包、酵母与矿物感；通常偏干", "tags": ["气泡", "偏干", "酵母"], "cal": "90–130 kcal / 杯", "alcohol": "含酒精", "note": "Champagne 是法国香槟产区的起泡酒"}, {"name": "Riesling", "cat": "White Wine", "flavour": "青柠、柑橘、矿物感；高酸偏干", "tags": ["偏干", "高酸", "柑橘"], "cal": "110–135 kcal / 杯", "alcohol": "含酒精", "note": "喜欢酸爽清新的可选"}, {"name": "Sauvignon Blanc", "cat": "White Wine", "flavour": "青草、柑橘、百香果；香气明显", "tags": ["偏干", "水果", "高酸"], "cal": "110–140 kcal / 杯", "alcohol": "含酒精", "note": "清新但草本感可能比较明显"}, {"name": "Pinot Grigio / Soave", "cat": "White Wine", "flavour": "梨、苹果、白花；清淡干爽", "tags": ["偏干", "清淡", "水果"], "cal": "105–135 kcal / 杯", "alcohol": "含酒精", "note": "白葡萄酒中相对温和易懂"}, {"name": "Chardonnay", "cat": "White Wine", "flavour": "柑橘、核果，可能带橡木或奶油感", "tags": ["偏干", "浓郁", "圆润"], "cal": "120–150 kcal / 杯", "alcohol": "含酒精", "note": "比其他白葡萄酒更厚重"}, {"name": "The Pale Rosé", "cat": "Rosé / Red Wine", "flavour": "草莓、柑橘、白花；浅色偏干", "tags": ["偏干", "水果", "清爽"], "cal": "110–140 kcal / 杯", "alcohol": "含酒精", "note": "介于白葡萄酒与轻盈红酒之间"}, {"name": "Pinot Noir", "cat": "Rosé / Red Wine", "flavour": "樱桃、红莓、香料；红酒中较轻盈", "tags": ["偏干", "红果", "轻盈"], "cal": "120–150 kcal / 杯", "alcohol": "含酒精", "note": "怕厚重红酒的人更容易接受"}, {"name": "Grenache / Chianti", "cat": "Rosé / Red Wine", "flavour": "红色水果、酸樱桃、香料；中等酒体", "tags": ["偏干", "红果", "香料"], "cal": "125–155 kcal / 杯", "alcohol": "含酒精", "note": "适合配餐"}, {"name": "Malbec / Shiraz", "cat": "Rosé / Red Wine", "flavour": "黑莓、李子、胡椒、可可；浓郁饱满", "tags": ["偏干", "浓郁", "黑果"], "cal": "130–170 kcal / 杯", "alcohol": "含酒精", "note": "酒体厚、存在感强"}, {"name": "Pepsi Max", "cat": "Soft Drink / Water", "flavour": "无糖可乐，带咖啡因", "tags": ["无糖", "气泡", "咖啡因"], "cal": "0–5 kcal", "alcohol": "零酒精", "note": "低热量，但不是无咖啡因"}, {"name": "Lemonade / Solo", "cat": "Soft Drink / Water", "flavour": "柠檬味汽水；酸甜、清爽", "tags": ["偏甜", "柑橘", "气泡"], "cal": "120–170 kcal", "alcohol": "零酒精", "note": "澳洲 lemonade 通常类似透明柠檬汽水"}, {"name": "Dry Ginger Ale", "cat": "Soft Drink / Water", "flavour": "温和姜味、微甜气泡", "tags": ["姜味", "气泡", "偏甜"], "cal": "90–140 kcal", "alcohol": "零酒精", "note": "与 alcoholic ginger beer 不同"}, {"name": "Tonic Water", "cat": "Soft Drink / Water", "flavour": "奎宁带来的苦甜味", "tags": ["苦甜", "气泡"], "cal": "80–130 kcal", "alcohol": "零酒精", "note": "不是 soda water，普通版通常含糖"}, {"name": "Raspberry", "cat": "Soft Drink / Water", "flavour": "覆盆子味，通常比较甜", "tags": ["水果", "偏甜", "气泡"], "cal": "110–170 kcal", "alcohol": "零酒精", "note": "适合喜欢甜饮的人"}, {"name": "Red Bull / Sugarfree", "cat": "Soft Drink / Water", "flavour": "甜酸能量饮料", "tags": ["咖啡因", "气泡", "偏甜"], "cal": "5–120 kcal", "alcohol": "零酒精", "note": "咖啡因较高，晚上或敏感人群需谨慎"}, {"name": "Voss Still / Sparkling Water", "cat": "Soft Drink / Water", "flavour": "无味矿泉水或纯气泡水", "tags": ["无糖", "清爽", "零热量"], "cal": "0 kcal", "alcohol": "零酒精", "note": "最稳妥的严格 0.0% 选择"}, {"name": "Soda Water + Lime（现场询问）", "cat": "Soft Drink / Water", "flavour": "纯气泡水配鲜青柠；非常清爽", "tags": ["无糖", "清爽", "柑橘"], "cal": "0–10 kcal", "alcohol": "零酒精", "note": "低热量又很有社交场合感"}, {"name": "East Side-style Mocktail", "cat": "Mocktail", "flavour": "青柠、黄瓜、薄荷、苏打；清爽低糖", "tags": ["清爽", "草本", "低糖"], "cal": "20–60 kcal", "alcohol": "零酒精", "note": "⭐ 最推荐的 networking 选择"}, {"name": "Amalfi-style Mocktail", "cat": "Mocktail", "flavour": "西瓜、柑橘、气泡；清新水果味", "tags": ["水果", "清爽", "微甜"], "cal": "40–90 kcal", "alcohol": "零酒精", "note": "适合喜欢水果但不想太甜的人"}, {"name": "Seville-style Mocktail", "cat": "Mocktail", "flavour": "百香果、柑橘、香草；酸甜浓香", "tags": ["水果", "酸甜", "香气"], "cal": "70–130 kcal", "alcohol": "零酒精", "note": "颜值高，甜度相对更明显"}, {"name": "Penicillin-style Mocktail", "cat": "Mocktail", "flavour": "鲜姜、蜂蜜、柠檬；温暖酸甜", "tags": ["姜味", "酸甜", "温暖"], "cal": "50–100 kcal", "alcohol": "零酒精", "note": "点单时明确不加 whisky"}, {"name": "Espresso Mocktail", "cat": "Mocktail", "flavour": "咖啡、泡沫、少量糖浆；浓郁", "tags": ["咖啡", "浓郁", "微甜"], "cal": "50–120 kcal", "alcohol": "零酒精", "note": "可能含较多咖啡因"}, {"name": "C.R.E.A.M-style Mocktail", "cat": "Mocktail", "flavour": "香蕉、椰子、菠萝；甜品感明显", "tags": ["热带", "浓郁", "偏甜"], "cal": "130–230 kcal", "alcohol": "零酒精", "note": "mocktail 中通常热量最高"}];
+const category = document.querySelector('#category');
+const alcohol = document.querySelector('#alcohol');
+const tag = document.querySelector('#tag');
+const search = document.querySelector('#search');
+const list = document.querySelector('#list');
+const count = document.querySelector('#count');
+
+[...new Set(drinks.map(d=>d.cat))].sort().forEach(v=>category.add(new Option(v,v)));
+[...new Set(drinks.flatMap(d=>d.tags))].sort().forEach(v=>tag.add(new Option(v,v)));
+
+function numericLow(s) {
+  const m = s.match(/\d+/);
+  return m ? Number(m[0]) : 999;
+}
+function render() {
+  const q = search.value.trim().toLowerCase();
+  const filtered = drinks.filter(d =>
+    (!category.value || d.cat===category.value) &&
+    (!alcohol.value || d.alcohol===alcohol.value) &&
+    (!tag.value || d.tags.includes(tag.value)) &&
+    (!q || [d.name,d.flavour,d.note,...d.tags].join(' ').toLowerCase().includes(q))
+  );
+  count.textContent = `显示 ${filtered.length} / ${drinks.length} 项`;
+  list.innerHTML = filtered.map(d=>`
+    <article class="card drink">
+      <span class="status ${d.alcohol==='含酒精'?'alc':''}">${d.alcohol}</span>
+      <h3>${d.name}</h3>
+      <div class="category">${d.cat}</div>
+      <div class="flavour">${d.flavour}</div>
+      <div class="kcal">${d.cal}</div>
+      <div class="small">${d.note}</div>
+      <div class="tags">${d.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    </article>`).join('');
+}
+[category,alcohol,tag,search].forEach(x=>x.addEventListener(x.tagName==='INPUT'?'input':'change',render));
+
+document.querySelectorAll('[data-quick]').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('[data-quick]').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  category.value=''; tag.value=''; alcohol.value=''; search.value='';
+  const v=btn.dataset.quick;
+  if(v==='zero') alcohol.value='零酒精';
+  if(v==='light') { alcohol.value='零酒精'; search.value='0 kcal'; }
+  if(v==='refreshing') { tag.value='清爽'; }
+  if(v==='fruity') { tag.value='水果'; }
+  if(v==='mocktail') category.value='Mocktail';
+  if(v==='reset') btn.classList.remove('active');
+  render();
+}));
+
+document.querySelector('#recommend').addEventListener('click',()=>{
+  const a=document.querySelector('#qAlcohol').value;
+  const t=document.querySelector('#qTaste').value;
+  const c=document.querySelector('#qCal').value;
+  let title,desc,order;
+  if(a==='zero' && t==='simple') {
+    title='Soda Water + Fresh Lime';
+    desc='严格零酒精、几乎零热量、清爽不甜，是最不容易踩雷的选择。';
+    order='Could I have soda water with fresh lime, please?';
+  } else if(a==='zero' && t==='refreshing') {
+    title=c==='low'?'East Side-style Mocktail':'Amalfi-style Mocktail';
+    desc=c==='low'?'青柠、黄瓜、薄荷和苏打，约 20–60 kcal。':'西瓜、柑橘和气泡，约 40–90 kcal。';
+    order='Could I have a completely alcohol-free mocktail, citrusy and refreshing, not too sweet, and no bitters?';
+  } else if(a==='zero' && t==='fruity') {
+    title='Seville-style Mocktail';
+    desc='百香果、柑橘与香草，酸甜浓香，约 70–130 kcal。';
+    order='Could I have a completely alcohol-free fruity mocktail, please? Not too sweet and no bitters.';
+  } else if(a==='zero' && t==='rich') {
+    title='Espresso Mocktail';
+    desc='咖啡、泡沫和少量糖浆，约 50–120 kcal；注意咖啡因。';
+    order='Could I have an alcohol-free espresso mocktail, please?';
+  } else if(t==='refreshing') {
+    title='East Side';
+    desc='Gin、黄瓜、薄荷和柑橘；草本、清爽，酒感中等。';
+    order='Could I have an East Side, please?';
+  } else if(t==='fruity') {
+    title='Amalfi';
+    desc='西瓜和柑橘风味，清爽微甜，适合喜欢水果型 cocktail 的人。';
+    order='Could I have an Amalfi, please?';
+  } else if(t==='rich') {
+    title='Espresso Martini';
+    desc='咖啡、伏特加与咖啡酒，浓郁微甜，同时含酒精和咖啡因。';
+    order='Could I have an Espresso Martini, please?';
+  } else {
+    title='Prosecco';
+    desc='轻盈气泡，苹果、梨与花香，通常偏干。';
+    order='Could I have a glass of Prosecco, please?';
+  }
+  document.querySelector('#recommendation').innerHTML=`<h3 style="margin-top:0">${title}</h3><p>${desc}</p><p class="english">${order}</p>`;
+});
+render();
+</script>
+</body>
+</html>
